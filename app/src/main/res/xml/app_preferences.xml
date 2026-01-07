@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="Theme">
+
+        <DropDownPreference
+            app:key="theme"
+            app:title="Theme"
+            app:summary="Light Mode"
+            app:entries="@array/theme_entries"
+            app:entryValues="@array/theme_values"
+            app:defaultValue="light" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Notifications">
+
+        <SwitchPreferenceCompat
+            app:key="transfer_complete_notifications"
+            app:title="Transfer complete"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="connection_status_notifications"
+            app:title="Connection status"
+            app:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            app:key="app_updates_notifications"
+            app:title="App updates"
+            app:defaultValue="false" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

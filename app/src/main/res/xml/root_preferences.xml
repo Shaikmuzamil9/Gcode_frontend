@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <Preference
+        app:key="profile_settings"
+        app:title="Profile Settings"
+        app:icon="@drawable/ic_baseline_person_24"
+        app:summary="Update your name, email, and password" />
+
+    <Preference
+        app:key="app_preferences"
+        app:title="App Preferences"
+        app:icon="@drawable/ic_settings"
+        app:summary="Adjust theme and notification settings" />
+
+    <Preference
+        app:key="privacy_policy"
+        app:title="Privacy Policy"
+        app:icon="@drawable/ic_baseline_shield_24"
+        app:summary="Read our privacy policy" />
+
+    <Preference
+        app:key="terms_conditions"
+        app:title="Terms &amp; Conditions"
+        app:icon="@drawable/ic_baseline_article_24"
+        app:summary="Read our terms and conditions" />
+
+    <Preference
+        app:key="permissions_manager"
+        app:title="Permissions Manager"
+        app:icon="@drawable/ic_baseline_shield_24"
+        app:summary="Manage app permissions" />
+
+    <Preference
+        app:key="about_app"
+        app:title="About App"
+        app:icon="@drawable/ic_baseline_info_24"
+        app:summary="App version and other information" />
+
+</PreferenceScreen>

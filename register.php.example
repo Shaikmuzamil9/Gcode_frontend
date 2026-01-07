@@ -1,0 +1,55 @@
+<?php
+// Enable error reporting for debugging.
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+// Set the content type to JSON
+header('Content-Type: application/json');
+
+// Database connection details
+$servername = "localhost";
+$username = "root"; // Default for XAMPP
+$password = ""; // Default for XAMPP
+$dbname = "gcode_transmitter";
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    echo json_encode(['success' => false, 'message' => 'Connection failed: ' . $conn->connect_error]);
+    exit();
+}
+
+// Get the posted data
+$json = file_get_contents('php://input');
+$data = json_decode($json);
+
+// Check if all fields are set
+if (!isset($data->name) || !isset($data->email) || !isset($data->password)) {
+    echo json_encode(['success' => false, 'message' => 'All fields are required']);
+    exit();
+}
+
+$name = $data->name;
+$email = $data->email;
+$password_plain = $data->password;
+
+// IMPORTANT: You MUST hash the password for security.
+// $password_hash = password_hash($password_plain, PASSWORD_DEFAULT);
+
+// For demonstration, we are inserting the plain password. THIS IS NOT SECURE.
+$stmt = $conn->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
+// For a secure implementation, you would bind $password_hash instead of $password_plain
+$stmt->bind_param("sss", $name, $email, $password_plain);
+
+if ($stmt->execute()) {
+    echo json_encode(['success' => true, 'message' => 'Registration successful']);
+} else {
+    echo json_encode(['success' => false, 'message' => 'Registration failed: ' . $stmt->error]);
+}
+
+$stmt->close();
+$conn->close();
+
+?>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212"
+    tools:context=".threed.ThreeDToolpathPreviewActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_preview"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#121212"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@android:color/white"
+        app:title="3D Toolpath Preview"
+        app:titleTextColor="@android:color/white"
+        app:titleCentered="false"
+        android:elevation="0dp" />
+
+    <!-- Main Content Area: Large White Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:orientation="vertical">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp"
+            app:cardBackgroundColor="@android:color/white">
+
+            <!-- Content inside the white card (Preview) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                 <!-- Placeholder for 3D View -->
+                 <com.simats.gcode.gcode.VoxelPreviewView
+                     android:id="@+id/voxel_preview_view"
+                     android:layout_width="match_parent"
+                     android:layout_height="match_parent" />
+            </FrameLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+    <!-- Bottom Controls Area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <!-- Circular Control Buttons Row -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="32dp">
+
+            <!-- Zoom In Button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/zoom_in_button"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@android:color/white"
+                android:layout_marginEnd="20dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Zoom In">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_baseline_zoom_in_24"
+                    android:padding="12dp"
+                    app:tint="#121212"
+                    android:importantForAccessibility="no"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Zoom Out Button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/zoom_out_button"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@android:color/white"
+                android:layout_marginEnd="20dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Zoom Out">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_baseline_zoom_out_24"
+                    android:padding="12dp"
+                    app:tint="#121212"
+                    android:importantForAccessibility="no"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- More/Menu Button -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/more_options_button"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@android:color/white"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="More Options">
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_baseline_open_with_24"
+                    android:padding="12dp"
+                    app:tint="#121212"
+                    android:importantForAccessibility="no"/>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- Next Button -->
+        <Button
+            android:id="@+id/next_button_preview"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Next"
+            android:backgroundTint="#4285F4" 
+            android:textColor="@android:color/white"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:fontFamily="sans-serif-medium"
+            app:cornerRadius="28dp" 
+            android:stateListAnimator="@null"
+            android:elevation="0dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"/>
+            <!-- Changed corner radius to 28dp to make it fully rounded/pill shape 
+                 based on the image (it looks very rounded) or stick to standard 12.
+                 Image looks slightly more rounded than standard 4dp, maybe 12 or 28 (pill).
+                 I'll use 28dp for a modern pill look, or match the circular buttons radius. -->
+
+    </LinearLayout>
+
+</LinearLayout>

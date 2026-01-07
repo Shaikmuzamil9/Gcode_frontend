@@ -1,0 +1,210 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permissions for Camera and accessing Media Files -->
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Legacy storage permission for Android 12L (API 32) and below -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- Modern storage permissions for Android 13 (API 33) and above -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    
+    <!-- Optional: Only needed if you want to support the "Select Photos" option on Android 14+ -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <!-- Bluetooth Permissions -->
+    <!-- Bluetooth Permissions -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+    <!-- Android 12+ Bluetooth permissions -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" android:usesPermissionFlags="neverForLocation" />
+
+    <!-- Location is REQUIRED for scanning -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Hardware feature -->
+    <uses-feature android:name="android.hardware.bluetooth" android:required="true" />
+
+    <uses-feature android:name="android.hardware.usb.host" />
+
+    <application
+        android:name=".GCodeApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Gcode"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:requestLegacyExternalStorage="true">
+
+        <!-- FileProvider for securely sharing files (e.g., for Camera) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Main Workflow Activities -->
+        <activity
+            android:name=".auth.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Gcode.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".auth.WelcomeActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity android:name=".auth.LoginActivity" />
+        <activity
+            android:name=".tutorial.TutorialActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity android:name=".MainActivity" android:exported="true" />
+        
+        <!-- Other Activities -->
+        <activity
+            android:name=".FileBrowserActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity android:name=".auth.SignupActivity" />
+        <activity android:name=".auth.ForgotPasswordActivity" />
+        <activity android:name=".auth.OtpVerificationActivity" />
+        <activity android:name=".auth.PasswordResetSuccessActivity" />
+        <activity android:name=".auth.ResetPasswordActivity" />
+        <activity
+            android:name=".ScannerActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".ImagePreviewActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".gcode.GCodeParametersActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".gcode.GCodeProcessingActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".gcode.GenerationSuccessActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".gcode.GCodeDetailsActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".GalleryPickerActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+
+        <activity
+            android:name=".settings.SettingsActivity"
+            android:label="Settings"/>
+        <activity
+            android:name=".settings.ProfileSettingsActivity"
+            android:label="Profile Settings" />
+        <activity
+            android:name=".settings.AppPreferencesActivity"
+            android:label="App Preferences" />
+        <activity
+            android:name=".terms.PrivacyPolicyActivity"
+            android:label="Privacy Policy" />
+        <activity
+            android:name=".terms.TermsConditionsActivity"
+            android:label="Terms &amp; Conditions" />
+        <activity
+            android:name=".terms.PermissionsManagerActivity"
+            android:label="Permissions Manager" />
+        <activity
+            android:name=".terms.AboutAppActivity"
+            android:label="About App" />
+
+        <!-- Bluetooth Activities -->
+        <activity android:name=".connection.BluetoothDevicesActivity"
+            android:label="Bluetooth Devices" />
+        <activity android:name=".connection.BluetoothPairingActivity"
+            android:label="Pairing Device" />
+        <activity android:name=".connection.BluetoothConnectionActivity"
+            android:label="Bluetooth Connection" />
+        <activity
+            android:name=".ChoosePreviewModeActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".twod.Controls2DActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".twod.ToolpathPreview2DActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".threed.Controls3DActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".threed.ThreeDToolpathPreviewActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".connection.ConnectionMethodActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+            
+        <!-- USB Activities -->
+        <activity
+            android:name=".connection.UsbActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Gcode.NoActionBar" >
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity>
+        <activity
+            android:name=".connection.UsbDeviceFoundActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".connection.UsbConnectedActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+        <activity
+            android:name=".connection.DataTransferProgressActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+
+        <activity
+            android:name=".connection.TransferProgressActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Material3.Light.NoActionBar" />
+        <activity
+            android:name=".connection.UsbConnectionActivity"
+            android:label="USB Connection" />
+        <activity
+            android:name=".connection.BluetoothActivity"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+            
+        <!-- UNIFIED SCANNING ACTIVITY -->
+        <activity
+            android:name=".connection.DeviceScanActivity"
+            android:label="Scan CNC Devices"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+
+        <activity
+            android:name=".connection.JobControlActivity"
+            android:label="CNC Controller"
+            android:theme="@style/Theme.Gcode.NoActionBar" />
+
+    </application>
+
+
+
+</manifest>

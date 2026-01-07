@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    This file specifies the USB device you want your app to connect to.
+    You MUST replace the placeholder vendor-id and product-id with the actual values for your hardware.
+
+    How to find the Vendor and Product ID:
+    - On Windows: Open Device Manager, find your device, go to Properties -> Details -> Hardware Ids.
+      You will see something like VID_1A86&PID_7523. The Vendor ID is 1A86 and Product ID is 7523.
+    - On Linux: Run the `lsusb` command in the terminal.
+    - On macOS: Go to Apple Menu -> About This Mac -> System Report -> USB.
+
+    The values must be in decimal format. You can use a programmer's calculator to convert from Hex to Decimal.
+    For example, Hex 1A86 is Decimal 6790.
+    -->
+    <usb-device vendor-id="6790" product-id="29987" />
+</resources>

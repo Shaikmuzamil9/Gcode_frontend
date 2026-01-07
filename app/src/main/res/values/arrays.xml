@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="path_types">
+        <item>Outline</item>
+        <item>Engrave</item>
+        <item>Pocket</item>
+    </string-array>
+</resources>
